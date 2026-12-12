@@ -1,27 +1,34 @@
 # Memoir Research Desk
 
-A browser-based academic research workspace with a reference library, citation formatter, AI research assistant, and paraphrasing tutor.
+A private-first browser research workspace for a postgraduate dissertation.
+
+## Included tools
+- Reference library: create, edit, search, delete, import and export reference records.
+- DOI lookup: retrieves available bibliographic metadata from Crossref; every field must still be checked against the source.
+- Citation studio: draft in-text citations and reference-list entries in APA 7, MLA 9, Chicago 17 Author-Date, Harvard and IEEE.
+- Research files: extract selectable text from PDF and DOCX files in the browser, preview it, and export extracted text.
+- Research assistant: ask questions and optionally provide selected extracted document text as context.
+- Paraphrasing lab: revise wording while preserving meaning and reminding the writer to cite the source.
+- Quick research note and JSON backup for reference records.
 
 ## Deploy to Netlify
-1. Extract this ZIP.
-2. Open https://app.netlify.com/drop and drag the extracted folder onto the page.
-3. In the Netlify site dashboard, open **Site configuration → Environment variables**.
-4. Add `OPENAI_API_KEY` with your own OpenAI API key. Keep it private; never put it in the HTML or share it.
-5. Trigger a new deploy after adding the variable.
+This repository is connected to Netlify. Commit updated files to the `main` branch and Netlify will deploy them automatically. The included `netlify.toml` publishes the site and deploys the functions in `netlify/functions`.
 
-The citation formatter and local library work without an AI key. The chat assistant and paraphrasing feature require the key and may incur API usage charges on the key owner's account.
+For AI features, add an environment variable named `OPENAI_API_KEY` in Netlify's site configuration, then trigger a new deploy. The key must never be placed in the HTML or shared. OpenAI API usage is billed separately from a ChatGPT subscription and may incur charges.
 
-## Data and privacy
-- Reference details and quick notes are saved in the browser's localStorage.
-- Data is not automatically synchronised between devices or browsers.
-- Export reference backups regularly. Clearing browser data may erase local references and notes.
-- Prompts sent to the AI assistant/paraphrasing tool are sent through the Netlify Function to the OpenAI API. Do not paste confidential, personal, or restricted material.
+DOI lookup uses the Crossref public API through the Netlify function and does not require an API key.
 
-## Citation limitations
-The formatter provides basic templates for APA 7, MLA 9, Chicago Author-Date, Harvard, and IEEE. It is not a complete citation-management engine and cannot verify that source metadata is correct. Check the relevant style guide and your department's requirements, especially for unusual source types, multiple authors, translated works, edited volumes, missing dates, and institutional variants.
+## Privacy and storage
+- Reference records and the quick note are stored in browser localStorage.
+- Extracted PDF/DOCX text is stored in browser IndexedDB. Original files are not uploaded by this feature.
+- When a user selects document context and submits a question, selected extracted text and the question are sent to the AI endpoint. Do not send confidential, personal, or restricted material.
+- Data does not automatically synchronise between browsers or devices. Export reference backups and extracted text regularly. Clearing browser data can remove local data.
+- Keep the Netlify site private until you are ready to share it.
 
-## Current limitations
-- References are entered manually; automatic DOI/URL metadata lookup is not yet included.
-- The app does not yet index uploaded PDFs or DOCX files.
-- AI does not automatically access the saved library. Paste a short relevant excerpt into your prompt.
-- There is no cloud account or shared database; local data remains in the browser used to create it.
+## Important limitations
+- PDF text extraction works with selectable text. Scanned/image-only PDFs need OCR, which is not included. Complex layouts, tables, footnotes and multi-column pages may extract imperfectly. DOCX extraction is text-only and does not preserve layout.
+- Document context is selected manually and limited to a short excerpt per file for each AI request; this is not a full semantic search or complete-document analysis system.
+- Citation formatting is a useful draft, not a certified citation engine. It does not cover every source type or every edge case in each style. Check source metadata, official style guidance and your department's requirements.
+- DOI metadata availability depends on Crossref records and can be incomplete or inaccurate.
+- The assistant must not be treated as a source of evidence. Verify factual claims against original publications.
+- There is no user login, cloud database, cross-device sync, OCR, citation insertion into Word, or automatic full-text search.

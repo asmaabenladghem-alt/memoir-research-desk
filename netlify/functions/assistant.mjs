@@ -11,7 +11,8 @@ export default async (req) => {
     });
   }
   try {
-    const { prompt, system } = await req.json();
+    const body = await req.json();
+    const { prompt, system } = body || {};
     if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 12000) {
       return new Response(JSON.stringify({ error: "Please provide text (maximum 12,000 characters)." }), {
         status: 400, headers: { "Content-Type": "application/json" }
@@ -24,7 +25,7 @@ export default async (req) => {
         model: "gpt-4.1-mini",
         instructions: system || "You are a helpful academic research assistant. Do not invent sources.",
         input: prompt,
-        max_output_tokens: 1200
+        max_output_tokens: 1600
       })
     });
     const data = await response.json();
