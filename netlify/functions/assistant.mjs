@@ -3,6 +3,24 @@ export default async (req) => {
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "Method not allowed." }), { status: 405, headers });
   }
+  // Require a valid signed-in Supabase user before spending the Gemini API quota.
+  const authHeader = req.headers.get("authorization") || "";
+  const accessToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
+  const supabaseUrl = Netlify.env.get("SUPABASE_URL");
+  const supabaseAnonKey = Netlify.env.get("SUPABASE_ANON_KEY");
+  if (!accessToken || !supabaseUrl || !supabaseAnonKey) {
+    return new Response(JSON.stringify({ error: "Please sign in to use the research assistant. The server authentication settings may also need to be completed." }), { status: 401, headers });
+  }
+  try {
+    const authCheck = await fetch(`${supabaseUrl.replace(/\/$/, "")}/auth/v1/user`, {
+      headers: { "apikey": supabaseAnonKey, "Authorization": `Bearer ${accessToken}` }
+    });
+    if (!authCheck.ok) {
+      return new Response(JSON.stringify({ error: "Your session is invalid or has expired. Please sign in again." }), { status: 401, headers });
+    }
+  } catch {
+    return new Response(JSON.stringify({ error: "Could not verify your sign-in. Please try again." }), { status: 503, headers });
+  }
   const key = Netlify.env.get("GEMINI_API_KEY");
   if (!key) {
     return new Response(JSON.stringify({ error: "Gemini is not configured. Check the GEMINI_API_KEY environment variable in Netlify, then redeploy." }), { status: 503, headers });
