@@ -1,38 +1,81 @@
+
 export default async (req) => {
-  const headers = { "Content-Type": "application/json" };
+  const json = (data, status = 200) =>
+    new Response(JSON.stringify(data), {
+      status,
+      headers: { "Content-Type": "application/json; charset=utf-8" }
+    });
+
   if (req.method !== "POST") {
-    return new Response(JSON.stringify({ error: "Method not allowed." }), { status: 405, headers });
+    return json({ error: "Method not allowed." }, 405);
   }
-  const key = Netlify.env.get("GEMINI_API_KEY");
+
+  const key = process.env.GEMINI_API_KEY;
+
   if (!key) {
-    return new Response(JSON.stringify({ error: "Gemini is not configured. Check the GEMINI_API_KEY environment variable in Netlify, then redeploy." }), { status: 503, headers });
+    return json({ error: "GEMINI_API_KEY is missing from the function environment." }, 503);
   }
+
   try {
     const body = await req.json();
     const { prompt, system } = body || {};
-    if (typeof prompt !== "string" || !prompt.trim() || prompt.length > 12000) {
-      return new Response(JSON.stringify({ error: "Please provide text (maximum 12,000 characters)." }), { status: 400, headers });
+
+    if (typeof prompt !== "string" || !prompt.trim()) {
+      return json({ error: "Please enter a question." }, 400);
     }
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.7-flash:generateContent", {
-      method: "POST",
-      headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: typeof system === "string" && system.trim() ? system : "You are a careful academic research assistant. Do not invent sources." }] },
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: { maxOutputTokens: 1600, temperature: 0.4 }
-      })
-    });
-    const data = await response.json();
+
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": key
+        },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{
+              text: system || "You are a careful academic research assistant. Never invent sources or citations."
+            }]
+          },
+          contents: [{
+            role: "user",
+            parts: [{ text: prompt }]
+          }],
+          generationConfig: {
+            maxOutputTokens: 1600,
+            temperature: 0.4
+          }
+        })
+      }
+    );
+
+    const raw = await response.text();
+    let data;
+
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      return json({ error: "Gemini returned an invalid response. Please check Netlify function logs." }, 502);
+    }
+
     if (!response.ok) {
-      const message = data.error?.message || "Gemini could not complete the request.";
-      return new Response(JSON.stringify({ error: message }), { status: response.status, headers });
+      return json({ error: data.error?.message || "Gemini request failed." }, response.status);
     }
-    const text = (data.candidates || []).flatMap(c => c.content?.parts || []).map(p => p.text || "").join("\n").trim();
-    if (!text) {
-      return new Response(JSON.stringify({ error: "Gemini returned no text. The request may have been blocked or the model may be temporarily unavailable." }), { status: 502, headers });
+
+    const answer = (data.candidates || [])
+      .flatMap(c => c.content?.parts || [])
+      .map(p => p.text || "")
+      .join("\n")
+      .trim();
+
+    if (!answer) {
+      return json({ error: "Gemini returned no text." }, 502);
     }
-    return new Response(JSON.stringify({ text }), { status: 200, headers });
+
+    return json({ text: answer });
+
   } catch (error) {
-    return new Response(JSON.stringify({ error: "Could not process the request. Please try again." }), { status: 500, headers });
+    return json({ error: error.message || "Assistant request failed." }, 500);
   }
 };
