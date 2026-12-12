@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f2eb">
+<title>Memoir Research Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f5f2eb;--panel:#fffdf8;--ink:#202c27;--muted:#758078;--green:#254d3d;--green2:#dfe9df;--line:#e5e2d9;--gold:#b58b4c;--rose:#f3e6df;--shadow:0 12px 35px #26382d0b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:var(--green);color:#f7f5ee;padding:28px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;gap:12px;align-items:center;padding:0 8px}.mark{width:38px;height:38px;border:1px solid #ffffff55;border-radius:12px;display:grid;place-items:center;font:22px Georgia}.brand b{font:600 17px 'Playfair Display'}.brand small{display:block;color:#c8d4ca;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;margin-top:3px}.navlabel{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#a9bdb0;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#d7e1d9;text-align:left;padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#ffffff18;color:white}.nav .ico{width:20px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border-top:1px solid #ffffff25;padding:18px 8px 0;color:#c5d2c8;font-size:11px;line-height:1.6}.main{padding:32px clamp(20px,4vw,58px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;gap:10px;align-items:center}.pill{background:var(--green2);color:var(--green);padding:7px 11px;border-radius:30px;font-size:11px;font-weight:700}.hero{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:30px}.eyebrow{color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:2px;font-weight:700}.hero h1{font:600 clamp(30px,4vw,46px) 'Playfair Display';margin:9px 0}.hero p{color:var(--muted);margin:0;max-width:620px;line-height:1.65}.date{font-size:12px;color:var(--muted);white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:var(--shadow);min-width:0}.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}.cardhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:17px}.card h2{font:600 20px 'Playfair Display';margin:0}.muted{color:var(--muted)}.stat{font:600 31px 'Playfair Display';margin:8px 0 2px}.statlabel{color:var(--muted);font-size:11px}.btn{border:0;border-radius:10px;background:var(--green);color:white;padding:10px 15px;font-weight:600}.btn:hover{background:#193c2e}.btn.secondary{background:var(--green2);color:var(--green)}.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}.btn.small{padding:7px 10px;font-size:12px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:11px;color:#58665e;font-weight:700}.field input,.field select,.field textarea,.searchbox{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fffefa;color:var(--ink);outline:none}.field textarea{min-height:110px;resize:vertical;line-height:1.55}.field input:focus,.field select:focus,.field textarea:focus,.searchbox:focus{border-color:#83a18b;box-shadow:0 0 0 3px #dfe9df}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.hidden{display:none!important}.view{display:none}.view.active{display:block}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.quick button{background:#fbfaf5;border:1px solid var(--line);border-radius:13px;padding:15px;text-align:left;color:var(--ink)}.quick button b{display:block;margin:7px 0 3px}.quick button small{color:var(--muted)}.result{border-top:1px solid var(--line);padding:13px 0;display:flex;justify-content:space-between;gap:10px}.tag{display:inline-block;background:#f0eee7;border-radius:20px;padding:4px 8px;font-size:10px;color:#657168;margin:3px 3px 0 0}.output{background:#f7f6f0;border:1px solid var(--line);border-radius:12px;padding:14px;line-height:1.65;white-space:pre-wrap;min-height:55px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.chatlog{height:330px;overflow:auto;background:#faf9f4;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:88%;padding:11px 13px;border-radius:13px;line-height:1.55;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:var(--green);color:white}.bubble.assistant{align-self:flex-start;background:white;border:1px solid var(--line)}.hint{font-size:11px;color:var(--muted);line-height:1.5}.notice{padding:11px 13px;background:#f5eee1;border-radius:10px;color:#765b31;font-size:11px;line-height:1.5}.listempty{text-align:center;padding:35px 10px;color:var(--muted)}.listempty strong{display:block;color:var(--ink);margin-bottom:5px}.refitem{padding:12px 0;border-top:1px solid var(--line)}.refitem:first-child{border-top:0}.refitem b{display:block;margin-bottom:5px}.refitem small{color:var(--muted)}.footer{margin-top:30px;text-align:center;color:#9a9f98;font-size:10px}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.side{padding:14px;gap:12px}.brand{padding:4px}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.main{padding:22px 16px}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.hero{align-items:start;flex-direction:column}.quick{grid-template-columns:1fr}.top{margin-bottom:23px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><div class="mark">M</div><div><b>Memoir Desk</b><small>Research workspace</small></div></div>
+ <div><div class="navlabel">Workspace</div><nav class="nav">
+ <button class="active" data-view="home"><span class="ico">⌂</span>Overview</button>
+ <button data-view="library"><span class="ico">▤</span>Reference library</button>
+ <button data-view="citations"><span class="ico">❝</span>Citation studio</button>
+ <button data-view="assistant"><span class="ico">✧</span>Research assistant</button>
+ <button data-view="paraphrase"><span class="ico">↝</span>Paraphrasing lab</button>
+ </nav></div>
+ <div class="sidefoot">A calm space for careful research.<br>Keep your sources close. Verify every citation.</div>
+</aside>
+<main class="main">
+ <div class="top"><div class="crumb">Your academic workspace / <span id="crumb">Overview</span></div><div class="topright"><span class="pill">M2 research edition</span></div></div>
+ <section id="home" class="view active">
+  <div class="hero"><div><div class="eyebrow">Read · Organise · Understand</div><h1>Let your sources lead you somewhere.</h1><p>A practical research companion for collecting references, formatting citations, understanding difficult ideas and improving your academic writing.</p></div><div class="date" id="today"></div></div>
+  <div class="grid">
+   <div class="card span4"><div class="muted">Saved references</div><div class="stat" id="refCount">0</div><div class="statlabel">Sources in your library</div></div>
+   <div class="card span4"><div class="muted">Citation style</div><div class="stat" id="styleStat" style="font-size:24px">APA 7</div><div class="statlabel">Selected formatting style</div></div>
+   <div class="card span4"><div class="muted">Your workspace</div><div class="stat" style="font-size:24px">Private</div><div class="statlabel">Stored in this browser</div></div>
+   <div class="card span12"><div class="cardhead"><h2>Where would you like to begin?</h2></div><div class="quick">
+    <button data-go="citations"><span>❝</span><b>Build a citation</b><small>Format a source in your chosen style.</small></button>
+    <button data-go="assistant"><span>✧</span><b>Ask your research assistant</b><small>Get explanations grounded in your own prompt.</small></button>
+    <button data-go="paraphrase"><span>↝</span><b>Improve a passage</b><small>Explore clearer academic wording without losing meaning.</small></button>
+   </div></div>
+   <div class="card span7"><div class="cardhead"><h2>Recently added references</h2><button class="btn ghost small" data-go="library">View library</button></div><div id="recentRefs"><div class="listempty"><strong>Your library is waiting.</strong>Add a source in the Reference Library.</div></div></div>
+   <div class="card span5"><div class="cardhead"><h2>Research note</h2></div><div class="field"><label>QUICK NOTE</label><textarea id="quickNote" placeholder="Capture a thought, question, or reminder..."></textarea></div><button class="btn small" id="saveNote">Save note</button><span id="noteStatus" class="hint"></span><p class="hint">Notes are saved locally in this browser.</p></div>
+  </div>
+ </section>
+ <section id="library" class="view">
+  <div class="hero"><div><div class="eyebrow">Your source collection</div><h1>Reference library</h1><p>Keep bibliographic details in one place. Add sources manually and use them to generate consistent citations.</p></div></div>
+  <div class="grid">
+   <div class="card span5"><div class="cardhead"><h2>Add a reference</h2></div>
+    <form id="refForm">
+     <div class="field"><label>Source type</label><select id="type"><option value="book">Book</option><option value="article">Journal article</option><option value="chapter">Book chapter</option><option value="website">Webpage</option><option value="report">Report</option><option value="thesis">Thesis / dissertation</option></select></div>
+     <div class="field"><label>Author(s) — use Last, First; separate authors with semicolons</label><input id="authors" placeholder="Brown, H. Douglas; Lee, Heekyeong"/></div>
+     <div class="row"><div class="field"><label>Year</label><input id="year" placeholder="2024"/></div><div class="field"><label>Title</label><input id="title" required placeholder="Title of the work"/></div></div>
+     <div class="field"><label>Journal / Publisher / Website</label><input id="container" placeholder="Journal name or publisher"/></div>
+     <div class="row"><div class="field"><label>Volume</label><input id="volume" placeholder="12"/></div><div class="field"><label>Issue</label><input id="issue" placeholder="2"/></div></div>
+     <div class="row"><div class="field"><label>Pages</label><input id="pages" placeholder="45–62"/></div><div class="field"><label>DOI or URL</label><input id="url" placeholder="https://doi.org/..."/></div></div>
+     <div class="field"><label>Notes / keywords</label><textarea id="refNotes" placeholder="Why is this source useful?"></textarea></div>
+     <button class="btn" type="submit">＋ Save reference</button>
+    </form>
+   </div>
+   <div class="card span7"><div class="cardhead"><h2>Saved sources</h2><input class="searchbox" id="refSearch" style="max-width:220px" placeholder="Search library..."></div><div id="refList"></div>
+    <div class="toolbar" style="margin-top:14px"><button class="btn secondary small" id="exportRefs">Export references (JSON)</button><button class="btn ghost small" id="importRefs">Import backup</button><input type="file" id="importFile" accept=".json" class="hidden"></div>
+   </div>
+  </div>
+ </section>
+ <section id="citations" class="view">
+  <div class="hero"><div><div class="eyebrow">Consistent referencing</div><h1>Citation studio</h1><p>Generate an in-text citation and reference-list entry from the source details you provide.</p></div></div>
+  <div class="grid">
+   <div class="card span5"><div class="field"><label>Choose referencing style</label><select id="citationStyle"><option>APA 7th edition</option><option>MLA 9th edition</option><option>Chicago 17th — Author-Date</option><option>Harvard</option><option>IEEE</option></select></div>
+    <div class="field"><label>Use a saved reference (optional)</label><select id="savedSource"><option value="">Enter details manually</option></select></div>
+    <div class="field"><label>Source type</label><select id="citeType"><option value="book">Book</option><option value="article">Journal article</option><option value="chapter">Book chapter</option><option value="website">Webpage</option><option value="report">Report</option><option value="thesis">Thesis / dissertation</option></select></div>
+    <div class="field"><label>Author(s) — Last, First; separate with semicolons</label><input id="cAuthors" placeholder="Smith, John; Jones, Mary"></div>
+    <div class="row"><div class="field"><label>Year</label><input id="cYear" placeholder="2023"></div><div class="field"><label>Title</label><input id="cTitle" placeholder="Work title"></div></div>
+    <div class="field"><label>Journal / Publisher / Website</label><input id="cContainer" placeholder="Publication or publisher"></div>
+    <div class="row"><div class="field"><label>Volume</label><input id="cVolume"></div><div class="field"><label>Issue</label><input id="cIssue"></div></div>
+    <div class="row"><div class="field"><label>Pages</label><input id="cPages"></div><div class="field"><label>DOI / URL</label><input id="cUrl"></div></div>
+    <div class="field"><label>Page number for in-text citation (optional)</label><input id="cPage" placeholder="e.g. 34"></div>
+    <button class="btn" id="makeCitation">Generate citations</button>
+   </div>
+   <div class="card span7"><div class="cardhead"><h2>Formatted output</h2><span class="tag">Check source metadata</span></div><div class="field"><label>IN-TEXT CITATION</label><div class="output" id="inText">Your in-text citation will appear here.</div></div><div class="field"><label>REFERENCE LIST ENTRY</label><div class="output" id="fullRef">Your complete reference will appear here.</div></div><div class="toolbar"><button class="btn secondary small" data-copy="inText">Copy in-text</button><button class="btn small" data-copy="fullRef">Copy reference</button></div><p class="hint" style="margin-top:14px">Formatting is a helpful draft, not a substitute for checking the official style manual. Special cases, missing metadata, capitalization, italics and institutional variations may require manual correction.</p></div>
+  </div>
+ </section>
+ <section id="assistant" class="view">
+  <div class="hero"><div><div class="eyebrow">Think alongside your sources</div><h1>Research assistant</h1><p>Ask for explanations, distinctions, examples, research-method guidance or help understanding a passage.</p></div></div>
+  <div class="grid"><div class="card span8"><div class="cardhead"><h2>Ask a question</h2><span class="tag" id="aiStatus">AI connection not configured</span></div><div class="chatlog" id="chatlog"><div class="bubble assistant">Hello. I can help explain research concepts, unpack academic language, compare theories, or help you think through your methodology. I will distinguish established information from suggestions and flag where you should verify sources.</div></div>
+   <div class="field" style="margin-top:12px"><textarea id="chatInput" rows="3" placeholder="For example: Explain the difference between oral fluency and speaking accuracy..."></textarea></div><div class="toolbar"><button class="btn" id="sendChat">Send question ↗</button><button class="btn ghost small" id="clearChat">Clear conversation</button></div>
+  </div><div class="card span4"><h2>How to get useful answers</h2><p class="hint">Ask one focused question at a time. Include your research context when it matters. You can paste a short passage and ask for an explanation.</p><div class="notice">The assistant does not automatically read your saved library. Paste the relevant excerpt into your question. It should not invent references or page numbers.</div><div class="field" style="margin-top:15px"><label>AI CONNECTION</label><p class="hint">The online assistant requires your own OpenAI API key stored privately as a Netlify environment variable named <b>OPENAI_API_KEY</b>. Never paste your API key into this page.</p><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Create an API key ↗</a></div></div></div>
+ </section>
+ <section id="paraphrase" class="view">
+  <div class="hero"><div><div class="eyebrow">Meaning first, wording second</div><h1>Paraphrasing lab</h1><p>Explore alternative academic phrasing while preserving the original meaning and keeping the source attribution.</p></div></div>
+  <div class="grid"><div class="card span6"><div class="field"><label>ORIGINAL PASSAGE</label><textarea id="originalText" style="min-height:220px" placeholder="Paste the passage you want to work on. Include only text you are permitted to use."></textarea></div><div class="field"><label>Preferred approach</label><select id="paraMode"><option value="academic">Clear academic style</option><option value="concise">More concise</option><option value="simple">Simpler explanation</option><option value="structure">Restructure while preserving meaning</option></select></div><button class="btn" id="paraphraseBtn">Generate alternatives ↗</button></div>
+   <div class="card span6"><div class="cardhead"><h2>Suggested revision</h2></div><div class="output" id="paraOutput" style="min-height:220px">Your revised passage will appear here.</div><div class="toolbar" style="margin-top:12px"><button class="btn secondary small" data-copy="paraOutput">Copy revision</button></div><div class="notice" style="margin-top:15px">Use this as a drafting aid, not a way to disguise copied work. Compare it with the original, verify that the meaning is unchanged, cite the original source, and follow your university's academic-integrity rules.</div></div>
+  </div>
+ </section>
+ <div class="footer">Memoir Research Desk · Your work deserves careful sources and thoughtful writing.</div>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let refs=read('mrd_refs',[]);
+function go(view){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===view));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));$('crumb').textContent=({home:'Overview',library:'Reference library',citations:'Citation studio',assistant:'Research assistant',paraphrase:'Paraphrasing lab'})[view];window.scrollTo(0,0);if(view==='library')renderRefs();if(view==='citations')populateSaved();}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getForm(prefix){return {type:$(prefix+'Type')?.value||'book',authors:$(prefix+'Authors').value,year:$(prefix+'Year').value,title:$(prefix+'Title').value,container:$(prefix+'Container').value,volume:$(prefix+'Volume').value,issue:$(prefix+'Issue').value,pages:$(prefix+'Pages').value,url:$(prefix+'Url').value}}
+function renderRefs(){let q=($('refSearch').value||'').toLowerCase();let arr=refs.filter(r=>(r.title+' '+r.authors+' '+r.container).toLowerCase().includes(q));$('refList').innerHTML=arr.length?arr.map(r=>`<div class="refitem"><b>${esc(r.title)}</b><small>${esc(r.authors||'Author unknown')} · ${esc(r.year||'n.d.')} · ${esc(r.type)}</small><div>${esc(r.container||'')}${r.url?' · '+esc(r.url):''}</div>${r.notes?`<p class="hint">${esc(r.notes)}</p>`:''}<button class="btn ghost small" data-delete="${r.id}">Delete</button></div>`).join(''):'<div class="listempty">No matching references yet.</div>';document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{refs=refs.filter(x=>x.id!==b.dataset.delete);saveRefs()})}
+function saveRefs(){write('mrd_refs',refs);renderRefs();renderHome();populateSaved()}
+$('refForm').onsubmit=e=>{e.preventDefault();let r={id:crypto.randomUUID(),type:$('type').value,authors:$('authors').value,year:$('year').value,title:$('title').value,container:$('container').value,volume:$('volume').value,issue:$('issue').value,pages:$('pages').value,url:$('url').value,notes:$('refNotes').value};refs.unshift(r);saveRefs();e.target.reset()};
+$('refSearch').oninput=renderRefs;
+function renderHome(){$('refCount').textContent=refs.length;$('styleStat').textContent=$('citationStyle').value.replace('th edition','').replace(' — Author-Date','');$('recentRefs').innerHTML=refs.slice(0,4).map(r=>`<div class="result"><div><b>${esc(r.title)}</b><div class="hint">${esc(r.authors)} · ${esc(r.year)}</div></div><span class="tag">${esc(r.type)}</span></div>`).join('')||'<div class="listempty"><strong>Your library is waiting.</strong>Add a source in the Reference Library.</div>'}
+function populateSaved(){$('savedSource').innerHTML='<option value="">Enter details manually</option>'+refs.map(r=>`<option value="${r.id}">${esc(r.title)} — ${esc(r.year)}</option>`).join('')}
+$('savedSource').onchange=()=>{let r=refs.find(x=>x.id===$('savedSource').value);if(!r)return;$('citeType').value=r.type;$('cAuthors').value=r.authors;$('cYear').value=r.year;$('cTitle').value=r.title;$('cContainer').value=r.container;$('cVolume').value=r.volume;$('cIssue').value=r.issue;$('cPages').value=r.pages;$('cUrl').value=r.url};
+function parseAuthors(s){return s.split(';').map(x=>x.trim()).filter(Boolean).map(x=>{let p=x.split(',').map(y=>y.trim());return p.length>1?{last:p[0],first:p.slice(1).join(',')}: {last:p[0],first:''}})}
+function initials(first){return first.split(/\s+/).filter(Boolean).map(x=>x[0].toUpperCase()+'.').join(' ')}
+function authorAPA(a){return a.map(x=>`${x.last}, ${initials(x.first)}`).join(a.length===2?' & ':', ')}
+function citeData(d,style,page){let a=parseAuthors(d.authors),y=d.year||'n.d.',title=d.title||'[Title missing]',container=d.container||'',url=d.url||'',pages=d.pages||'',vol=d.volume||'',issue=d.issue||'';let first=a[0]?.last||'Unknown author';let intext='';
+if(style.startsWith('APA'))intext=`(${a.length>2?first+' et al.':a.map(x=>x.last).join(' & ')}, ${y}${page?', p. '+page:''})`;
+else if(style.startsWith('MLA'))intext=`(${first}${page?', '+page:''})`;
+else if(style.startsWith('IEEE'))intext=`[${Math.max(1,refs.length+1)}]`;
+else intext=`(${first} ${y}${page?', '+page:''})`;
+let ref='';
+if(style.startsWith('APA')){
+ let au=a.length?authorAPA(a):'Author unknown';let t=d.type==='article'?`${title}.`:`${title}.`;
+ if(d.type==='article')ref=`${au} (${y}). ${t} <i>${container}</i>${vol?`, <i>${vol}</i>`:''}${issue?`(${issue})`:''}${pages?`, ${pages}`:''}.${url?' '+url:''}`;
+ else if(d.type==='chapter')ref=`${au} (${y}). ${t} In <i>${container}</i>${pages?` (pp. ${pages})`:''}.`;
+ else ref=`${au} (${y}). <i>${title}</i>. ${container}.${url?' '+url:''}`;
+}else if(style.startsWith('MLA')){
+ let au=a.length?`${a[0].last}, ${a[0].first}`:'Author unknown';ref=`${au}. "${title}." <i>${container}</i>${vol?`, vol. ${vol}`:''}${issue?`, no. ${issue}`:''}${y!== 'n.d.'?`, ${y}`:''}${pages?`, pp. ${pages}`:''}.${url?' '+url:''}`;
+}else if(style.startsWith('Chicago')){
+ let au=a.length?`${a[0].last}, ${a[0].first}`:'Author unknown';ref=`${au}. ${y}. "${title}." <i>${container}</i>${vol?' '+vol:''}${issue?' ('+issue+')':''}${pages?': '+pages:''}.${url?' '+url:''}`;
+}else if(style.startsWith('IEEE')){
+ let au=a.map(x=>`${initials(x.first)} ${x.last}`).join(', ');ref=`${au||'Author unknown'}, "${title}," <i>${container}</i>${vol?', vol. '+vol:''}${issue?', no. '+issue:''}${pages?', pp. '+pages:''}${y!== 'n.d.'?', '+y:''}.${url?' '+url:''}`;
+}else{let au=a.length?`${a[0].last}, ${initials(a[0].first)}`:'Author unknown';ref=`${au} (${y}) <i>${title}</i>. ${container}${vol?', '+vol:''}${issue?'('+issue+')':''}${pages?', pp. '+pages:''}.${url?' Available at: '+url:''}`}
+return {intext,ref}}
+$('makeCitation').onclick=()=>{let d=getForm('c');if(!d.title.trim()){alert('Please enter the title.');return}let x=citeData(d,$('citationStyle').value,$('cPage').value.trim());$('inText').textContent=x.intext;$('fullRef').innerHTML=x.ref};
+$('citationStyle').onchange=renderHome;
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{let el=$(b.dataset.copy);let txt=el.innerText;try{await navigator.clipboard.writeText(txt);b.textContent='Copied!';setTimeout(()=>b.textContent=b.dataset.copy==='inText'?'Copy in-text':b.dataset.copy==='fullRef'?'Copy reference':'Copy revision',1300)}catch{alert('Select and copy the text manually.')}});
+$('saveNote').onclick=()=>{write('mrd_quicknote',$('quickNote').value);$('noteStatus').textContent=' Saved.'};$('quickNote').value=read('mrd_quicknote','');
+$('exportRefs').onclick=()=>{let blob=new Blob([JSON.stringify(refs,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='memoir-references-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importRefs').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw 0;refs=[...data,...refs];saveRefs()}catch{alert('That backup file could not be read.')}};
+async function askAI(prompt,system){let res=await fetch('/.netlify/functions/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,system})});let data=await res.json();if(!res.ok)throw new Error(data.error||'The AI service could not complete the request.');return data.text}
+function bubble(role,text){let d=document.createElement('div');d.className='bubble '+role;d.textContent=text;$('chatlog').appendChild(d);$('chatlog').scrollTop=$('chatlog').scrollHeight}
+$('sendChat').onclick=async()=>{let q=$('chatInput').value.trim();if(!q)return;$('chatInput').value='';bubble('user',q);$('sendChat').disabled=true;$('sendChat').textContent='Thinking…';try{let ans=await askAI(q,'You are a careful academic research assistant for a postgraduate student. Explain clearly and distinguish facts from suggestions. Never invent citations, authors, publication details, quotations, or page numbers. If evidence is missing, say so. Encourage correct attribution and academic integrity.');bubble('assistant',ans);$('aiStatus').textContent='Connected'}catch(e){bubble('assistant','I could not connect: '+e.message+' Check that OPENAI_API_KEY is configured in your Netlify site environment variables, then redeploy.')}finally{$('sendChat').disabled=false;$('sendChat').textContent='Send question ↗'}};
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('sendChat').click()}});$('clearChat').onclick=()=>{$('chatlog').innerHTML='';bubble('assistant','Conversation cleared. What would you like to explore?')};
+$('paraphraseBtn').onclick=async()=>{let q=$('originalText').value.trim();if(!q)return alert('Paste a passage first.');$('paraphraseBtn').disabled=true;$('paraphraseBtn').textContent='Working…';try{$('paraOutput').textContent=await askAI(q,'You are an academic writing tutor. Rewrite the supplied passage according to this requested mode: '+$('paraMode').value+'. Preserve every substantive claim, qualification, and technical term. Do not add information or citations. Do not help conceal plagiarism. After the revision, briefly state that the writer must compare it with the source and cite the original.');}catch(e){$('paraOutput').textContent='Could not connect: '+e.message+' Check the Netlify OPENAI_API_KEY setting.'}finally{$('paraphraseBtn').disabled=false;$('paraphraseBtn').textContent='Generate alternatives ↗'}};
+renderHome();renderRefs();populateSaved();
+</script>
+</body></html>
