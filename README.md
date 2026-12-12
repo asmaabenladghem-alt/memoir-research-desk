@@ -21,8 +21,11 @@ This version adds individual sign-in and a private cloud workspace using Supabas
 ## Free-plan limitations
 Supabase currently lists 500 MB database size, 1 GB file storage, and 50,000 monthly active users on its Free plan; free projects may pause after one week of inactivity. Limits and pricing can change. Check https://supabase.com/pricing before inviting many users or uploading large collections.
 
+## Account isolation update
+- The app loads references, notes, documents, and chat history only from the currently authenticated user’s cloud workspace. It clears in-memory account data on sign-out. It does not load the browser-wide document database before authentication.
+
 ## Important
-- Existing browser-only data is imported into the cloud workspace on the first sign-in from that browser. Keep your old backup until you verify everything is present.
+- Each account starts with an empty workspace unless it already has its own saved cloud workspace. The app does not import browser-wide localStorage or IndexedDB data into new accounts, because that could copy one person’s data into another account. Existing browser-only data must be exported/backed up and imported intentionally by its owner.
 - This app stores extracted text in the workspace JSON payload; avoid very large collections. Original files are separately stored in the private bucket.
 - Password reset/email delivery and custom SMTP are controlled in Supabase Auth settings. For a public launch, configure reliable email delivery, redirect URLs, abuse protection, and review security policies.
 - The supplied SQL creates a secure single-user-per-account workspace. It does not create shared team folders or shared documents between users.
